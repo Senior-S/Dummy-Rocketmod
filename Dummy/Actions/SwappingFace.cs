@@ -1,0 +1,13 @@
+using Dummy.Actions.Interaction.Actions;
+using Dummy.Users;
+
+namespace Dummy.Actions
+{
+    public static class SwappingFace
+    {
+        public static void SwapFace(this DummyUser dummy, byte index)
+        {
+            dummy.Actions.Actions.Enqueue(new FaceAction(index));
+        }
+    }
+}

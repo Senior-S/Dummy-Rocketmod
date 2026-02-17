@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <ProjectGuid>f3ca62c8-a6a8-4dfa-9147-1f9738f39f42</ProjectGuid>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Dummy</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <CopyToModule>True</CopyToModule>
+    <DefineConstants>$(DefineConstants);COPY_TO_MODULE_$(CopyToModule)</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(CopyToModule)' == 'False'">
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" />
+    <PackageReference Include="RestoreMonarchy.RocketRedist" Version="3.26.1.1" />
+    <PackageReference Include="RestoreMonarchy.UnturnedRedist" Version="3.26.1.1" />
+    <PackageReference Include="UniTask" Version="2.5.10" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="SDG.NetPak.Runtime">
+      <HintPath>..\libs\SDG.NetPak.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="SystemEx">
+      <HintPath>..\libs\SystemEx.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEx">
+      <HintPath>..\libs\UnityEx.dll</HintPath>
+    </Reference>
+    <Reference Include="UnturnedDat">
+      <HintPath>..\libs\UnturnedDat.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>
