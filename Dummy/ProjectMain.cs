@@ -166,7 +166,7 @@ public class DummyPlugin : RocketPlugin<Configuration>
 
         canDamage = Configuration.Instance.events.allowDamage;
 
-        if (!Configuration.Instance.logs.enableDamageLog || killer == null)
+        if (!Configuration.Instance.logs.enableDamageLog || killer == null || killer.CSteamID == Provider.server)
         {
             return;
         }

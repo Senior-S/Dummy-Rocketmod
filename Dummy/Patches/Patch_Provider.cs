@@ -25,7 +25,7 @@ namespace Dummy.Patches
         [HarmonyPatch("battlEyeServerKickPlayer")]
         public static bool battlEyeServerKickPlayer(int playerID)
         {
-            return !(OnNeedDummy?.Invoke().Dummies.Any(x => x.Player.BattlEyeId == playerID) ?? false);
+            return !(OnNeedDummy?.Invoke().Dummies.Any(x => x.Player.ThirdpartyAntiCheatId == playerID) ?? false);
         }
 
         [HarmonyTranspiler]

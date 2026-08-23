@@ -520,7 +520,7 @@ public class DummyProvider : IDummyProvider, IDisposable
 
     public ITransportConnection GetTransportConnection()
     {
-        return TransportConnection_Loopback.DedicatedServer;
+        return TransportConnection_Loopback.Create();
     }
 
     public void Dispose()
@@ -674,4 +674,3 @@ public class DummyProvider : IDummyProvider, IDisposable
         return UnturnedChat.GetColorFromName(value, fallback);
     }
 }
-

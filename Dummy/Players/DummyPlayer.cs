@@ -7,13 +7,13 @@ namespace Dummy.Players;
 
 public class DummyPlayer : IEquatable<DummyPlayer>
 {
-    private static readonly System.Reflection.FieldInfo BattlEyeIdField =
-        AccessTools.Field(typeof(SteamPlayer), "battlEyeId");
+    private static readonly System.Reflection.FieldInfo ThirdpartyAntiCheatIdField =
+        AccessTools.Field(typeof(SteamPlayer), "thirdpartyAntiCheatId");
 
     public DummyPlayer(SteamPlayer steamPlayer)
     {
         SteamPlayer = steamPlayer;
-        BattlEyeId = BattlEyeIdField != null ? (int)BattlEyeIdField.GetValue(steamPlayer) : -1;
+        ThirdpartyAntiCheatId = ThirdpartyAntiCheatIdField != null ? (int)ThirdpartyAntiCheatIdField.GetValue(steamPlayer) : -1;
     }
 
     public SteamPlayer SteamPlayer { get; }
@@ -22,7 +22,7 @@ public class DummyPlayer : IEquatable<DummyPlayer>
 
     public CSteamID SteamId => SteamPlayer.playerID.steamID;
 
-    public int BattlEyeId { get; }
+    public int ThirdpartyAntiCheatId { get; }
 
     public bool Equals(DummyPlayer other)
     {
